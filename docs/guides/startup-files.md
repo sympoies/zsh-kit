@@ -5,6 +5,20 @@ while keeping **interactive UX** (plugins, prompt, keybinds) isolated to interac
 
 ---
 
+## Captured commands and PTY jobs
+
+On macOS, login shells restore the PATH order established by `.zshenv`
+after the system login profile runs. Additional system entries remain available.
+
+Use `zsh -lc` for noninteractive work. Interactive shells print weather and
+quotes only to a terminal. Captured sessions load installed plugins and defer
+fetches and updates to terminal startup. To request the banner explicitly,
+run `zsh -ic 'source "$ZSH_BOOTSTRAP_SCRIPT_DIR/weather.zsh"; source "$ZSH_BOOTSTRAP_SCRIPT_DIR/quote-init.zsh"'`.
+
+For a PTY job, set `SHELL_UTILS_BUILTIN_OVERRIDES_ENABLED=false` before
+starting Zsh. Use `builtin cd`, `command ls`, `command cat` and `builtin history`
+to avoid directory listings, display formatting and interactive history selection.
+
 ## ⚙️ Load Order (What Zsh Reads)
 
 Zsh loads different files depending on whether the shell is:

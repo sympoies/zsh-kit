@@ -26,3 +26,8 @@ fi
 typeset zsh_local_zshenv="$zsh_private_root/zshenv.zsh"
 [[ -r "$zsh_local_zshenv" ]] && source "$zsh_local_zshenv"
 unset zsh_local_zshenv zsh_private_root
+
+# On macOS the system login profile runs path_helper after this file.
+if [[ -o login && "$OSTYPE" == darwin* ]]; then
+  typeset -ga _zsh_login_path=("${path[@]}")
+fi

@@ -25,3 +25,10 @@ if (( ${+functions[zsh_brew::discover]} && ${+functions[zsh_brew::apply_env]} ))
   fi
   unset homebrew_path
 fi
+
+# Restore the order established before path_helper. The unique path array
+# keeps additional system and Homebrew entries after the original entries.
+if (( ${+_zsh_login_path} )); then
+  path=("${_zsh_login_path[@]}" "${path[@]}")
+  unset _zsh_login_path
+fi

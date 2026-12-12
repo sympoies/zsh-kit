@@ -61,8 +61,10 @@ load_plugin_entry() {
   typeset plugin_path="$ZSH_PLUGINS_DIR/$plugin_name"
   typeset full_path="$plugin_path/$main_file"
 
-  # fetch if missing
-  plugin_fetch_if_missing_from_entry "$entry"
+  # Defer network maintenance to terminal startup.
+  if [[ -t 1 ]]; then
+    plugin_fetch_if_missing_from_entry "$entry"
+  fi
 
   # try to load
   if [[ -f "$full_path" ]]; then
@@ -95,4 +97,6 @@ for plugin_entry in "${ZSH_PLUGINS[@]}"; do
 done
 
 # auto-updating Zsh plugins
-plugin_maybe_auto_update || true
+if [[ -t 1 ]]; then
+  plugin_maybe_auto_update || true
+fi

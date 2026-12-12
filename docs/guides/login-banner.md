@@ -21,7 +21,7 @@ and a bit of mechanical sarcasm into each terminal startup — built entirely fr
 
 ## 🧾 How It Works
 
-On every interactive login, the script:
+On interactive startup with terminal stdout, the script runs as follows.
 
 1. Checks if it has already run (`_LOGIN_SH_EXECUTED`) and exits early if so
 2. Picks a random quote from `$ZDOTDIR/assets/quotes.txt` (if the file exists and is not empty)

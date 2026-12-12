@@ -79,4 +79,16 @@ log_text="$(command cat -- "$stub_log")" || fail "failed to read stub log"
 [[ "$log_text" == *"plugin maybe-update --plugins-dir $ZSH_PLUGINS_DIR --timestamp-file $PLUGIN_UPDATE_FILE --interval-days 7"* ]] \
   || fail "maybe-update wrapper should pass the shared 7-day interval, got: $log_text"
 
+
+# A captured interactive command still loads installed plugins, but scheduled
+# maintenance must not write progress into the command's output.
+typeset -x ZSH_BOOTSTRAP_SCRIPT_DIR="$REPO_ROOT/bootstrap"
+typeset -x ZSH_PLUGIN_LIST_FILE="$tmp_dir/plugins.list"
+print -r -- 'sample' > "$ZSH_PLUGIN_LIST_FILE"
+mkdir -p "$ZSH_PLUGINS_DIR/sample"
+print -r -- 'loaded=yes' > "$ZSH_PLUGINS_DIR/sample/sample.plugin.zsh"
+typeset captured=''
+captured="$(zsh -fic 'source "$ZSH_BOOTSTRAP_SCRIPT_DIR/plugins.zsh"; printf %s "$loaded"')" || fail "load failed"
+[[ "$captured" == yes ]] || fail "AssertionError: plugin maintenance contaminated stdout: $captured"
+
 print -r -- "ok"

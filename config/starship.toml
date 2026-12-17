@@ -21,6 +21,7 @@ $package\
 $kubernetes\
 $docker_context\
 ${custom.claude_rate_limits}\
+${custom.agy_rate_limits}\
 ${custom.codex_rate_limits}\
 $cmd_duration\
 $line_break\
@@ -49,6 +50,13 @@ symbol = "🌀 "
 command = "claude-prompt-segment --time-format '%m-%d %H:%M'"
 when = "command -v claude-prompt-segment >/dev/null 2>&1 && claude-prompt-segment --is-enabled"
 format = "[$symbol$output ](bold #c792ea)"
+unsafe_no_escape = true
+
+[custom.agy_rate_limits]
+symbol = "🚀 "
+command = "agy-prompt-segment --time-format '%m-%d %H:%M'"
+when = "command -v agy-prompt-segment >/dev/null 2>&1 && agy-prompt-segment --is-enabled"
+format = "[$symbol$output ](bold #82aaff)"
 unsafe_no_escape = true
 
 [username]

@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# agy-prompt-segment - Starship adapter for agy-cli prompt-segment.
+
+set -uo pipefail
+
+# Starship may inherit a PATH that predates the local nils-cli install.
+agy_cli="$HOME/.local/nils-cli/bin/agy-cli"
+if [[ ! -x "$agy_cli" ]]; then
+  agy_cli="$(command -v agy-cli)" || exit 1
+fi
+
+# Let agy-cli check the login and escape quota percentages for the Zsh prompt.
+export AGY_PROMPT_SEGMENT_ENABLED="${AGY_PROMPT_SEGMENT_ENABLED:-true}"
+export AGY_PROMPT_SEGMENT_ZSH_ESCAPE_ENABLED=true
+exec "$agy_cli" prompt-segment "$@"

@@ -21,8 +21,8 @@ $package\
 $kubernetes\
 $docker_context\
 ${custom.claude_rate_limits}\
-${custom.agy_rate_limits}\
 ${custom.codex_rate_limits}\
+${custom.agy_rate_limits}\
 $cmd_duration\
 $line_break\
 $jobs\
